@@ -8,4 +8,10 @@ Description for job object
 
 ## Trigger Job
 
-### 
+### Scheduled trigger
+
+### Manual trigger
+
+### Programm trigger
+
+### Direct Channel
