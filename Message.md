@@ -66,5 +66,8 @@ curl "http://<ip>:<port>/<base>/hs/v1/<Exchange>/<Operation>/<Type>" \
 <img src="https://raw.githubusercontent.com/FoxyLinkIO/FoxyLink/develop/img/messages/message-set-setting-routing-messages-2.png" alt="Картинка отсутствует">
 
 ### Manual routing
+Вручную можно выполнить только сообщения которые еще не были маршрутизированые.
+Для этого можно нажать на кнопку `"Start job routing(immediately)"` или вызвать контекстное меню для выбранных сообщений `"Manual route"`
+<img src="https://raw.githubusercontent.com/FoxyLinkIO/FoxyLink/develop/img/messages/message-manual-routing.png" alt="Картинка 
 
 ## Route and run
