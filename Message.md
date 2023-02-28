@@ -34,10 +34,36 @@ Catalogs.FL_Messages.RouteAndRun(
 ```
 
 ### Create message from «1C:Enterprise» HTTP Service
+Для создания нового сообщения в 1С Предприятие из внешней системы необходимо чтобы был опубликован HTTP-сервис "FL_AppEndpoint".
+Путь к сервису выглядит таким образом: `http://<ip>:<port>/<base>/hs/v1/<Exchange>/<Operation>/<Type>`, где:
+* `<ip>:<port>` - адрес публикации информационной базы,
+* `<base>` - имя базы данное при публикации,
+* `<Exchange>` - имя обмена которое было сохранено в справочнике "**Exchanges**"
+* `<Operation>` - операция которую нужно вызвать. Также задается при настройке обмена.
+* `<Type>` - тип выполнения запроса. Возможны варианты: `async`, `sync`. При использовании `sync` результат выполнения будет возвращен в место вызова. Когда используется `async` сообщение будет зафиксировано без возврата результата, и выполнится в фоне при наличии свободных ресурсов фонового задания.
+
+Пример выполнения простого запроса:
+```
+curl "http://<ip>:<port>/<base>/hs/v1/<Exchange>/<Operation>/<Type>" \
+  -X POST \
+  -d "{}" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Basic VXNlcjpQYXNzd29yZA=="
+```
 
 ## Route
 
 ### Scheduled routing
+Для фоновой маршрутизации сообщений в каждый обмен с созданием заданий в конфигурации должны быть включены регламентные задания.
+Чтобы настроить параметры фоновой маршрутизации необходимо в командном интерфейсе выбрать "Messages".
+<img src="https://raw.githubusercontent.com/FoxyLinkIO/FoxyLink/develop/img/messages/add-new-publisher-0.png" alt="Картинка отсутствует">
+В форме списка нужно нажать на кнопку с календарем.
+<img src="https://raw.githubusercontent.com/FoxyLinkIO/FoxyLink/develop/img/messages/add-new-publisher-1.png" alt="Картинка отсутствует">
+В открывшейся форме настроек нужно:
+1. установить галочку "Use".
+2. в поле "User name" установить пользователя от имени которого будут выполнятся все операции.
+3. Задать расписание для фонового задания. Оптимальным являются настройка "e**very day; every 15 seconds**"
+<img src="https://raw.githubusercontent.com/FoxyLinkIO/FoxyLink/develop/img/messages/add-new-publisher-2.png" alt="Картинка отсутствует">
 
 ### Manual routing
 
