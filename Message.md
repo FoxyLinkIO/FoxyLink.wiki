@@ -56,14 +56,14 @@ curl "http://<ip>:<port>/<base>/hs/v1/<Exchange>/<Operation>/<Type>" \
 ### Scheduled routing
 Для фоновой маршрутизации сообщений в каждый обмен с созданием заданий в конфигурации должны быть включены регламентные задания.
 Чтобы настроить параметры фоновой маршрутизации необходимо в командном интерфейсе выбрать "Messages".
-<img src="https://raw.githubusercontent.com/FoxyLinkIO/FoxyLink/develop/img/messages/add-new-publisher-0.png" alt="Картинка отсутствует">
+<img src="https://raw.githubusercontent.com/FoxyLinkIO/FoxyLink/develop/img/messages/message-set-setting-routing-messages-0.png" alt="Картинка отсутствует">
 В форме списка нужно нажать на кнопку с календарем.
-<img src="https://raw.githubusercontent.com/FoxyLinkIO/FoxyLink/develop/img/messages/add-new-publisher-1.png" alt="Картинка отсутствует">
+<img src="https://raw.githubusercontent.com/FoxyLinkIO/FoxyLink/develop/img/messages/message-set-setting-routing-messages-1.png" alt="Картинка отсутствует">
 В открывшейся форме настроек нужно:
 1. установить галочку "Use".
 2. в поле "User name" установить пользователя от имени которого будут выполнятся все операции.
 3. Задать расписание для фонового задания. Оптимальным являются настройка "e**very day; every 15 seconds**"
-<img src="https://raw.githubusercontent.com/FoxyLinkIO/FoxyLink/develop/img/messages/add-new-publisher-2.png" alt="Картинка отсутствует">
+<img src="https://raw.githubusercontent.com/FoxyLinkIO/FoxyLink/develop/img/messages/message-set-setting-routing-messages-2.png" alt="Картинка отсутствует">
 
 ### Manual routing
 
