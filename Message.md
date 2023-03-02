@@ -62,12 +62,13 @@ curl "http://<ip>:<port>/<base>/hs/v1/<Exchange>/<Operation>/<Type>" \
 В открывшейся форме настроек нужно:
 1. установить галочку "Use".
 2. в поле "User name" установить пользователя от имени которого будут выполнятся все операции.
-3. Задать расписание для фонового задания. Оптимальным являются настройка "e**very day; every 15 seconds**"
+3. Задать расписание для фонового задания. Оптимальной является настройка: "e**very day; every 15 seconds**".
 <img src="https://raw.githubusercontent.com/FoxyLinkIO/FoxyLink/develop/img/messages/message-set-setting-routing-messages-2.png" alt="Картинка недоступна">
 
 ### Manual routing
 Вручную можно выполнить только сообщения которые еще не были маршрутизированые.
-Для этого можно нажать на кнопку `"Start job routing(immediately)"` или вызвать контекстное меню для выбранных сообщений `"Manual route"`
+Для этого можно нажать на кнопку `"Start job routing(immediately)"` или вызвать контекстное меню для выбранных сообщений `"Manual route"`.
+
 <img src="https://raw.githubusercontent.com/FoxyLinkIO/FoxyLink/develop/img/messages/message-manual-routing.png" alt="Картинка недоступна">
 
 ## Route and run
