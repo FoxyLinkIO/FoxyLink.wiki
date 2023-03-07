@@ -90,3 +90,19 @@ Catalogs.FL_Messages.RouteAndRun(
       Exchange,
       Channel);
 ```
+В случае если каналов много или мы не знаем его названия, а канал добавлен в настройки обмена можно указать `Channel` равно `Undefined`
+```
+Invocation = Catalogs.FL_Messages.NewInvocation();
+Invocation.EventSource = "Catalogs.Nomenclature";
+Invocation.Operation = Catalogs.FL_Operations.Read;
+
+Exchange = FL_CommonUse.ReferenceByDescription(Metadata.Catalogs.FL_Exchanges, 
+          "elastic_products");
+
+Message = Catalogs.FL_Messages.Create(Invocation);
+
+Catalogs.FL_Messages.RouteAndRun(
+      Message,
+      Exchange,
+      Undefined);
+```
