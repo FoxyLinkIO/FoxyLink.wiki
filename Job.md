@@ -39,10 +39,33 @@ Catalogs.FL_Messages.Route(
 ## Trigger Job
 
 ### Scheduled trigger
+Если фоновые задания включены и настроено расписание выполнения заданий, то все не выполненные задания будут автоматически обработаны в порядке создания в зависимости от приоритетов.
 
 ### Manual trigger
+Если на работу фоновых заданий стоит блокировка - можно вручную запустить задания.
+Для этого в форме списка заданий нужно вызвать контексное меню по виделенным заданиям и выбрать "Trigger selected". 
+<img src="https://raw.githubusercontent.com/FoxyLinkIO/FoxyLink/develop/img/jobs/job-manual-execution.png" alt="">
 
 ### Programm trigger
+Для немедленого выполнения задания из кода вызываем метод **"RouteAndRun"**.
+```
+Invocation = Catalogs.FL_Messages.NewInvocation();
+Invocation.EventSource = "Catalogs.Nomenclature";
+Invocation.Operation = Catalogs.FL_Operations.Read;
+Invocation.Routed = True;
+
+Exchange = FL_CommonUse.ReferenceByDescription(Metadata.Catalogs.FL_Exchanges, 
+          "elastic_products");
+Channel = FL_CommonUse.ReferenceByDescription(Metadata.Catalogs.FL_Channels,
+          "Elasticsearch-alps");
+
+Message = Catalogs.FL_Messages.Create(Invocation);
+
+Catalogs.FL_Messages.RouteAndRun(
+      Message,
+      Exchange,
+      Channel);
+```
 
 ### Direct Channel
 Если нужно выполнить задание без его регистрации в справочнике заданий во избежание повторений в случае неудачи когда будет отсутствовать слушатель можно сразу отправить данные на выполнение в канал:
