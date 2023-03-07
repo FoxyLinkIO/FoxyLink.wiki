@@ -72,3 +72,21 @@ curl "http://<ip>:<port>/<base>/hs/v1/<Exchange>/<Operation>/<Type>" \
 <img src="https://raw.githubusercontent.com/FoxyLinkIO/FoxyLink/develop/img/messages/message-manual-routing.png" alt="Картинка недоступна">
 
 ## Route and run
+Если необходимо из кода маршрутизировать сообщение и выполнить задания которые будет созданны по сообщению - можно воспользоваться следующим кодом:
+```
+Invocation = Catalogs.FL_Messages.NewInvocation();
+Invocation.EventSource = "Catalogs.Nomenclature";
+Invocation.Operation = Catalogs.FL_Operations.Read;
+
+Exchange = FL_CommonUse.ReferenceByDescription(Metadata.Catalogs.FL_Exchanges, 
+          "elastic_products");
+Channel = FL_CommonUse.ReferenceByDescription(Metadata.Catalogs.FL_Channels,
+          "Elasticsearch-alps");
+
+Message = Catalogs.FL_Messages.Create(Invocation);
+
+Catalogs.FL_Messages.RouteAndRun(
+      Message,
+      Exchange,
+      Channel);
+```
