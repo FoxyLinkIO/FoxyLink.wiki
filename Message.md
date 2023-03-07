@@ -19,6 +19,7 @@ Description for message object
 Invocation = Catalogs.FL_Messages.NewInvocation();
 Invocation.EventSource = "Catalogs.Nomenclature";
 Invocation.Operation = Catalogs.FL_Operations.Read;
+Invocation.Routed = True;
 
 Exchange = FL_CommonUse.ReferenceByDescription(Metadata.Catalogs.FL_Exchanges, 
           "elastic_products");
@@ -77,6 +78,7 @@ curl "http://<ip>:<port>/<base>/hs/v1/<Exchange>/<Operation>/<Type>" \
 Invocation = Catalogs.FL_Messages.NewInvocation();
 Invocation.EventSource = "Catalogs.Nomenclature";
 Invocation.Operation = Catalogs.FL_Operations.Read;
+Invocation.Routed = True;
 
 Exchange = FL_CommonUse.ReferenceByDescription(Metadata.Catalogs.FL_Exchanges, 
           "elastic_products");
@@ -95,6 +97,7 @@ Catalogs.FL_Messages.RouteAndRun(
 Invocation = Catalogs.FL_Messages.NewInvocation();
 Invocation.EventSource = "Catalogs.Nomenclature";
 Invocation.Operation = Catalogs.FL_Operations.Read;
+Invocation.Routed = True;
 
 Exchange = FL_CommonUse.ReferenceByDescription(Metadata.Catalogs.FL_Exchanges, 
           "elastic_products");
