@@ -18,22 +18,121 @@ Description for job object
 ### Create job from structure
 Для создания задания нужно сначала создать сообщение, и вызвать его маршрутизацию в нужный обмен:
 ```
+Invoke = False;
+Isolated = False;
+Priority = 5;
+AppEndpoint = Undefined;
+
+Exchange = FL_CommonUse.ReferenceByDescription(
+    Metadata.Catalogs.FL_Exchanges, 
+    "Test HTTP(http.bin)");
+    
 Invocation = Catalogs.FL_Messages.NewInvocation();
-Invocation.EventSource = "Catalogs.Nomenclature";
-Invocation.Operation = Catalogs.FL_Operations.Read;
-Invocation.Routed = True;
+Invocation.EventSource = "Catalog.FL_Exchanges";
+Invocation.Operation = Catalogs.FL_Operations.Update;
 
-Exchange = FL_CommonUse.ReferenceByDescription(Metadata.Catalogs.FL_Exchanges, 
-          "elastic_products");
-Channel = FL_CommonUse.ReferenceByDescription(Metadata.Catalogs.FL_Channels,
-          "Elasticsearch-alps");
-
+Catalogs.FL_Messages.AddToContext(Invocation, "Ref", 
+    Exchange);
+    
 Message = Catalogs.FL_Messages.Create(Invocation);
 
-Catalogs.FL_Messages.Route(
-      Message,
-      Exchange,
-      Channel);
+MessageObject = Message.GetObject();
+MessageObject.Routed = True;
+
+ExchangeAttributes = FL_CommonUse.ObjectAttributesValues(
+    Exchange,
+    "Events,
+    |Operations,
+    |Channels,
+    |ChannelResources");
+    
+TableEvents = ExchangeAttributes.Events.Unload();
+TableOperations = ExchangeAttributes.Operations.Unload();
+TableChannels = ExchangeAttributes.Channels.Unload();
+
+AppResources = ExchangeAttributes.ChannelResources.Unload();
+
+FilterParameters = New Structure;
+FilterParameters.Insert("Operation", Invocation.Operation);
+
+FilterResultEvents = TableEvents.FindRows(FilterParameters);
+FilterResultOperation = TableOperations.FindRows(FilterParameters);
+FilterResultChannels = TableChannels.FindRows(FilterParameters);
+FilterResultAppResources = AppResources.FindRows(FilterParameters);
+
+JobData = FL_BackgroundJob.NewJobData();
+JobData.State = Catalogs.FL_States.Enqueued;
+
+If FilterResultEvents.Count() = 1 Then
+    
+    EventData = FilterResultEvents[0];
+    JobData.MethodName = EventData.EventHandler;
+    JobData.Transactional = EventData.Transactional;
+    
+EndIf;
+
+If FilterResultOperation.Count() = 1 Then
+    
+    OperationData = FilterResultOperation[0];
+    Invoke = OperationData.Invoke;
+    Isolated = OperationData.Isolated;
+    Priority = OperationData.Priority;
+    
+    JobData.Invoke = Invoke;
+    JobData.Isolated = Isolated;
+    JobData.Priority = Priority;
+    
+EndIf;
+
+AppProperties = Catalogs.FL_Channels.NewAppProperties();
+    AppProperties.AppEndpoint = Exchange;
+    
+FL_BackgroundJob.AddToJobInputData(JobData, "AppProperties", 
+    AppProperties);
+FL_BackgroundJob.AddToJobInputData(JobData, "Invocation", 
+    Invocation);
+ExchangeJob = FL_BackgroundJob.Enqueue(JobData);
+
+NewRow = MessageObject.Exchanges.Add();
+NewRow.Exchange = Exchange;
+NewRow.Job = ExchangeJob;
+
+If ValueIsFilled(FilterResultChannels) Then
+    
+    For Each ChannelData In FilterResultChannels Do
+        
+        AppProperties = Catalogs.FL_Channels.NewAppProperties();
+        AppProperties.AppEndpoint = AppEndpoint;
+        
+        JobData = FL_BackgroundJob.NewJobData();
+        JobData.Invoke = Invoke;
+        JobData.Isolated = Isolated;
+        JobData.MethodName = "Catalogs.FL_Channels.ProcessMessage";
+        JobData.Priority = Priority;
+        JobData.State = Catalogs.FL_States.Awaiting;
+        
+        For Each AppResource In FilterResultAppResources Do
+            
+            NewResource = AppProperties.AppResources.Add();
+            FillPropertyValues(NewResource, AppResource);
+            
+        EndDo;
+        
+        FL_BackgroundJob.AddToJobInputData(
+            JobData, "AppProperties", AppProperties);
+            
+        AppEndpointJob = FL_BackgroundJob.ContinueWith(ExchangeJob, JobData);
+        
+        NewRow = MessageObject.AppEndpoints.Add();
+        NewRow.Endpoint = AppEndpoint;
+        NewRow.Exchange = Exchange;
+        NewRow.Job = AppEndpointJob;
+        
+    EndDo;
+    
+EndIf;
+
+MessageObject.Write();
 ```
 
 ## Trigger Job
