@@ -15,124 +15,54 @@ Description for job object
 * Задать расписание для фонового задания. Оптимальной является настройка: "every day; every 15 seconds".
 <img src="https://raw.githubusercontent.com/FoxyLinkIO/FoxyLink/develop/img/jobs/job-scheduling-setting-2.png" alt="">
 
-### Create job from structure
-Для создания задания нужно сначала создать сообщение, и вызвать его маршрутизацию в нужный обмен:
-```
-Invoke = False;
-Isolated = False;
-Priority = 5;
-AppEndpoint = Undefined;
-
-Exchange = FL_CommonUse.ReferenceByDescription(
-    Metadata.Catalogs.FL_Exchanges, 
-    "Test HTTP(http.bin)");
+### Create job from scratch
+```1c-enterprise
+    JobData = FL_BackgroundJob.NewJobData();
+    JobData.MethodName = "Catalogs.FL_Channels.ProcessMessage";
     
-Invocation = Catalogs.FL_Messages.NewInvocation();
-Invocation.EventSource = "Catalog.FL_Exchanges";
-Invocation.Operation = Catalogs.FL_Operations.Update;
+    // Create application properties
+    AppProperties = Catalogs.FL_Channels.NewAppProperties();
+    AppProperties.AppEndpoint = FL_CommonUse.ReferenceByDescription(
+        Metadata.Catalogs.FL_Channels, "REST-Сlient"); 
 
-Catalogs.FL_Messages.AddToContext(Invocation, "Ref", 
-    Exchange);
+    FL_EncryptionClientServer.SetFieldValue(AppProperties.AppResources, 
+        "HttpMethod", "GET");
+    FL_EncryptionClientServer.SetFieldValue(AppProperties.AppResources, 
+        "HttpPath", "https://reqres.in/api/users/2");
     
-Message = Catalogs.FL_Messages.Create(Invocation);
-
-MessageObject = Message.GetObject();
-MessageObject.Routed = True;
-
-ExchangeAttributes = FL_CommonUse.ObjectAttributesValues(
-    Exchange,
-    "Events,
-    |Operations,
-    |Channels,
-    |ChannelResources");
+    HeadersTable = New ValueTable;
+    HeadersTable.Columns.Add("Name", FL_CommonUse.StringTypeDescription());
+    HeadersTable.Columns.Add("Value", FL_CommonUse.StringTypeDescription());
     
-TableEvents = ExchangeAttributes.Events.Unload();
-TableOperations = ExchangeAttributes.Operations.Unload();
-TableChannels = ExchangeAttributes.Channels.Unload();
-
-AppResources = ExchangeAttributes.ChannelResources.Unload();
-
-FilterParameters = New Structure;
-FilterParameters.Insert("Operation", Invocation.Operation);
-
-FilterResultEvents = TableEvents.FindRows(FilterParameters);
-FilterResultOperation = TableOperations.FindRows(FilterParameters);
-FilterResultChannels = TableChannels.FindRows(FilterParameters);
-FilterResultAppResources = AppResources.FindRows(FilterParameters);
-
-JobData = FL_BackgroundJob.NewJobData();
-JobData.State = Catalogs.FL_States.Enqueued;
-
-If FilterResultEvents.Count() = 1 Then
+    NewHeader = HeadersTable.Add();
+    NewHeader.Name = "Accept";
+    NewHeader.Value = "application/json";
     
-    EventData = FilterResultEvents[0];
-    JobData.MethodName = EventData.EventHandler;
-    JobData.Transactional = EventData.Transactional;
+    NewHeader = HeadersTable.Add();
+    NewHeader.Name = "Content-Type";
+    NewHeader.Value = "application/json";
     
-EndIf;
+    FL_EncryptionClientServer.SetFieldValue(AppProperties.AppResources, 
+        "Headers", HeadersTable);
+    
+    Catalogs.FL_Jobs.AddToJobInputData(JobData, "AppProperties", AppProperties);
+    
+    // Create invocation
+    Invocation = Catalogs.FL_Messages.NewInvocation();
+    Invocation.ContentType = "application/json"; 
+    Invocation.Payload = GetBinaryDataFromString("{}");
+    
+    Catalogs.FL_Jobs.AddToJobInputData(JobData, "Invocation", Invocation);
+    
+    // Get job reference
+    JobRef = FL_BackgroundJob.Enqueue(JobData); 
+    
+    // Trigger job
+    JobResult = Catalogs.FL_Jobs.NewJobResult(True);
+    Catalogs.FL_Jobs.Trigger(JobRef, True, JobResult);
+    
+    // Process JobResult
 
-If FilterResultOperation.Count() = 1 Then
-    
-    OperationData = FilterResultOperation[0];
-    Invoke = OperationData.Invoke;
-    Isolated = OperationData.Isolated;
-    Priority = OperationData.Priority;
-    
-    JobData.Invoke = Invoke;
-    JobData.Isolated = Isolated;
-    JobData.Priority = Priority;
-    
-EndIf;
-
-AppProperties = Catalogs.FL_Channels.NewAppProperties();
-    AppProperties.AppEndpoint = Exchange;
-    
-FL_BackgroundJob.AddToJobInputData(JobData, "AppProperties", 
-    AppProperties);
-FL_BackgroundJob.AddToJobInputData(JobData, "Invocation", 
-    Invocation);
-ExchangeJob = FL_BackgroundJob.Enqueue(JobData);
-
-NewRow = MessageObject.Exchanges.Add();
-NewRow.Exchange = Exchange;
-NewRow.Job = ExchangeJob;
-
-If ValueIsFilled(FilterResultChannels) Then
-    
-    For Each ChannelData In FilterResultChannels Do
-        
-        AppProperties = Catalogs.FL_Channels.NewAppProperties();
-        AppProperties.AppEndpoint = AppEndpoint;
-        
-        JobData = FL_BackgroundJob.NewJobData();
-        JobData.Invoke = Invoke;
-        JobData.Isolated = Isolated;
-        JobData.MethodName = "Catalogs.FL_Channels.ProcessMessage";
-        JobData.Priority = Priority;
-        JobData.State = Catalogs.FL_States.Awaiting;
-        
-        For Each AppResource In FilterResultAppResources Do
-            
-            NewResource = AppProperties.AppResources.Add();
-            FillPropertyValues(NewResource, AppResource);
-            
-        EndDo;
-        
-        FL_BackgroundJob.AddToJobInputData(
-            JobData, "AppProperties", AppProperties);
-            
-        AppEndpointJob = FL_BackgroundJob.ContinueWith(ExchangeJob, JobData);
-        
-        NewRow = MessageObject.AppEndpoints.Add();
-        NewRow.Endpoint = AppEndpoint;
-        NewRow.Exchange = Exchange;
-        NewRow.Job = AppEndpointJob;
-        
-    EndDo;
-    
-EndIf;
-
-MessageObject.Write();
 ```
 
 ## Trigger Job
