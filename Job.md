@@ -74,7 +74,7 @@ Description for job object
 Для этого в форме списка заданий нужно вызвать контексное меню по виделенным заданиям и выбрать "Trigger selected". 
 <img src="https://raw.githubusercontent.com/FoxyLinkIO/FoxyLink/develop/img/jobs/job-manual-execution.png" alt="">
 
-### Programm trigger
+### Trigger from code
 ```1c-enterprise
     // Trigger job
     JobResult = Catalogs.FL_Jobs.NewJobResult(True);
