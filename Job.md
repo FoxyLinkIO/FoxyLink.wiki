@@ -62,7 +62,6 @@ Description for job object
     Catalogs.FL_Jobs.Trigger(JobRef, True, JobResult);
     
     // Process JobResult
-
 ```
 
 ## Trigger Job
@@ -76,24 +75,12 @@ Description for job object
 <img src="https://raw.githubusercontent.com/FoxyLinkIO/FoxyLink/develop/img/jobs/job-manual-execution.png" alt="">
 
 ### Programm trigger
-Для немедленого выполнения задания из кода вызываем метод **"RouteAndRun"**.
-```
-Invocation = Catalogs.FL_Messages.NewInvocation();
-Invocation.EventSource = "Catalogs.Nomenclature";
-Invocation.Operation = Catalogs.FL_Operations.Read;
-Invocation.Routed = True;
-
-Exchange = FL_CommonUse.ReferenceByDescription(Metadata.Catalogs.FL_Exchanges, 
-          "elastic_products");
-Channel = FL_CommonUse.ReferenceByDescription(Metadata.Catalogs.FL_Channels,
-          "Elasticsearch-alps");
-
-Message = Catalogs.FL_Messages.Create(Invocation);
-
-Catalogs.FL_Messages.RouteAndRun(
-      Message,
-      Exchange,
-      Channel);
+```1c-enterprise
+    // Trigger job
+    JobResult = Catalogs.FL_Jobs.NewJobResult(True);
+    Catalogs.FL_Jobs.Trigger(JobRef, True, JobResult);
+    
+    // Process JobResult
 ```
 
 ### Direct Channel
