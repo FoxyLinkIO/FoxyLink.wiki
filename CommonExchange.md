@@ -1,46 +1,4 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>FL_Exchange — обработчик обмена данными (Merge / Update / Delete)</h1>
-<p><strong>Версия модуля:</strong> 1.2.0
-<strong>Общий модуль:</strong> <code>FL_Exchange</code>
-<strong>Точка входа:</strong> <code>FL_Exchange.ProcessMessage</code></p>
-<h2>Содержание</h2>
-<ol>
-<li><a href="https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#1-%D0%BE%D0%B1%D0%B7%D0%BE%D1%80">Обзор</a></li>
-<li><a href="https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#2-%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82-%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%B0">Формат запроса</a></li>
-<li><a href="https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#3-%D0%BF%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B8%D0%B2%D0%B0%D0%B5%D0%BC%D1%8B%D0%B5-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D1%8B-%D0%BC%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85">Поддерживаемые объекты метаданных</a></li>
-<li><a href="https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#4-%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82-%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D0%B9">Формат значений</a></li>
-<li><a href="https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#5-%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BE%D0%B2">Идентификация объектов</a></li>
-<li><a href="https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#6-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D1%8F-merge">Операция Merge</a></li>
-<li><a href="https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#7-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D1%8F-update">Операция Update</a></li>
-<li><a href="https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#8-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D1%8F-delete">Операция Delete</a></li>
-<li><a href="https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#9-%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5">Документы: проведение</a></li>
-<li><a href="https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#10-%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D1%8B-%D1%81%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B9-merge--update">Регистры сведений (Merge / Update)</a></li>
-<li><a href="https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#11-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82-%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B8-%D0%B8-%D0%BA%D0%BE%D0%B4%D1%8B-%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D0%B0">Результат обработки и коды ответа</a></li>
-<li><a href="https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#12-%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%8B">Примеры</a></li>
-<li><a href="https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#13-%D1%80%D0%B5%D0%BA%D0%BE%D0%BC%D0%B5%D0%BD%D0%B4%D0%B0%D1%86%D0%B8%D0%B8">Рекомендации</a></li>
-<li><a href="https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#14-%D0%B2%D0%BD%D1%83%D1%82%D1%80%D0%B5%D0%BD%D0%BD%D0%B5%D0%B5-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%BE-%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F">Внутреннее устройство модуля</a></li>
-</ol>
-<hr>
-<h2>1. Обзор</h2>
-<p><code>FL_Exchange</code> принимает JSON-сообщения, поступающие через HTTP-сервис <code>FL_AppEndpoint</code>, и записывает данные в информационную базу 1С. Поддерживаются три операции:</p>
-
-Операция | Назначение
--- | --
-Merge | Полная замена объекта: создаёт, если его нет, или полностью перезаписывает существующий.
-Update | Изменение существующего объекта только в пределах отправленных данных. Поведение табличных частей задаётся полем TabularSectionUpdateMode.
-Delete | Пометка объектов на удаление или удаление записей регистра сведений.
-
-
-<h3>14.3. Ключевые решения</h3>
-<ul>
-<li><strong>Patch использует два источника данных.</strong> Конвертер (<code>FL_CommonUse</code>) по соглашению возвращает табличные части со <strong>всеми</strong> столбцами, поэтому по результату конвертации нельзя понять, что отправил клиент. Список отправленных столбцов берётся из <strong>сырого</strong> <code>Payload.Object</code>, а значения — из результата конвертации (уже приведённые к типам базы). Сопоставление по индексу надёжно: конвертер создаёт ровно одну строку результата на каждую строку payload в том же порядке либо отклоняет объект целиком.</li>
-<li><strong>Имя столбца номера строки определяется динамически</strong> через <code>ColumnByName</code> (<code>LineNumber</code> / <code>НомерСтроки</code> — зависит от варианта встроенного языка).</li>
-<li><strong>Delete использует пометку удаления</strong>, а не физическое удаление, чтобы не оставлять битых ссылок.</li>
-<li><strong>Все проверки выполняются до записи</strong>: конвертация, 404 для Patch, валидация Delete.</li>
-</ul></body></html><!--EndFragment-->
-</body>
-</html># FL_Exchange — обработчик обмена данными (Merge / Update / Delete)
+# FL_Exchange — обработчик обмена данными (Merge / Update / Delete)
 
 **Версия модуля:** 1.2.0
 **Общий модуль:** `FL_Exchange`
@@ -48,22 +6,24 @@ Delete | Пометка объектов на удаление или удале
 
 ## Содержание
 
-1. [[Обзор](https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#1-%D0%BE%D0%B1%D0%B7%D0%BE%D1%80)](#1-обзор)
-2. [[Формат запроса](https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#2-%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82-%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%B0)](#2-формат-запроса)
-3. [[Поддерживаемые объекты метаданных](https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#3-%D0%BF%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B8%D0%B2%D0%B0%D0%B5%D0%BC%D1%8B%D0%B5-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D1%8B-%D0%BC%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85)](#3-поддерживаемые-объекты-метаданных)
-4. [[Формат значений](https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#4-%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82-%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D0%B9)](#4-формат-значений)
-5. [[Идентификация объектов](https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#5-%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%BE%D0%B2)](#5-идентификация-объектов)
-6. [[Операция Merge](https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#6-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D1%8F-merge)](#6-операция-merge)
-7. [[Операция Update](https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#7-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D1%8F-update)](#7-операция-update)
-8. [[Операция Delete](https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#8-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D1%8F-delete)](#8-операция-delete)
-9. [[Документы: проведение](https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#9-%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B-%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5)](#9-документы-проведение)
-10. [[Регистры сведений (Merge / Update)](https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#10-%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D1%8B-%D1%81%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B9-merge--update)](#10-регистры-сведений-merge--update)
-11. [[Результат обработки и коды ответа](https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#11-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82-%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B8-%D0%B8-%D0%BA%D0%BE%D0%B4%D1%8B-%D0%BE%D1%82%D0%B2%D0%B5%D1%82%D0%B0)](#11-результат-обработки-и-коды-ответа)
-12. [[Примеры](https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#12-%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D1%8B)](#12-примеры)
-13. [[Рекомендации](https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#13-%D1%80%D0%B5%D0%BA%D0%BE%D0%BC%D0%B5%D0%BD%D0%B4%D0%B0%D1%86%D0%B8%D0%B8)](#13-рекомендации)
-14. [[Внутреннее устройство модуля](https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#14-%D0%B2%D0%BD%D1%83%D1%82%D1%80%D0%B5%D0%BD%D0%BD%D0%B5%D0%B5-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%BE-%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F)](#14-внутреннее-устройство-модуля)
+1. [Обзор](#overview)
+2. [Формат запроса](#request-format)
+3. [Поддерживаемые объекты метаданных](#supported-metadata)
+4. [Формат значений](#value-format)
+5. [Идентификация объектов](#object-identification)
+6. [Операция Merge](#merge)
+7. [Операция Update](#update)
+8. [Операция Delete](#delete)
+9. [Документы: проведение](#posting)
+10. [Регистры сведений (Merge / Update)](#information-registers)
+11. [Результат обработки и коды ответа](#response-codes)
+12. [Примеры](#examples)
+13. [Рекомендации](#recommendations)
+14. [Внутреннее устройство модуля](#internals)
 
 ---
+
+<a name="overview"></a>
 
 ## 1. Обзор
 
@@ -78,6 +38,8 @@ Delete | Пометка объектов на удаление или удале
 Операция определяется самим сообщением (Invocation), а не телом JSON. Адрес эндпоинта и способ передачи операции задаются настройками канала `FL_AppEndpoint`. Обработчик зарегистрирован для всех трёх операций от источника `HTTPService.FL_AppEndpoint` (см. `EventHandlerInfo`).
 
 ---
+
+<a name="request-format"></a>
 
 ## 2. Формат запроса
 
@@ -96,12 +58,14 @@ Delete | Пометка объектов на удаление или удале
 |---|---|---|---|
 | `Metadata` | да | String | Полное имя объекта метаданных: `Catalog.<Имя>`, `Document.<Имя>`, `ChartOfCharacteristicTypes.<Имя>`, `InformationRegister.<Имя>`. |
 | `Object` | да | Array | Массив объектов (записей). Всегда передавайте **массив**, даже для одного объекта. Для Delete регистра сведений допускается `[]`. |
-| `Context` | да | Object | Для регистров сведений — отбор по измерениям (см. [[разд. 10](https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#10-%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D1%8B-%D1%81%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B9-merge--update)](#10-регистры-сведений-merge--update)). Для справочников и документов должен присутствовать, может быть `{}`. |
+| `Context` | да | Object | Для регистров сведений — отбор по измерениям (см. [разд. 10](#information-registers)). Для справочников и документов должен присутствовать, может быть `{}`. |
 | `TabularSectionUpdateMode` | нет | String | Только для **Update**: `"Replace"` (по умолчанию) или `"Patch"`. Регистр букв не важен. Любое другое значение → 422. |
 | `AdditionalProperties` | нет | Object | Копируется в `ДополнительныеСвойства` объекта (набора записей) перед записью — для передачи флагов в обработчики событий конфигурации. |
 | `DataExchange` | нет | Object | `{"Load": true}` устанавливает `ОбменДанными.Загрузка = Истина`: обработчики `ПередЗаписью`, `ПриЗаписи` и т. п. не выполняются. Действует и при пометке удаления. |
 
 ---
+
+<a name="supported-metadata"></a>
 
 ## 3. Поддерживаемые объекты метаданных
 
@@ -117,6 +81,8 @@ Delete | Пометка объектов на удаление или удале
 > ⚠ Для регистров накопления Merge и Update пока ничего не записывают, но задание завершается успешно. Не используйте этот обработчик для регистров накопления.
 
 ---
+
+<a name="value-format"></a>
 
 ## 4. Формат значений
 
@@ -188,16 +154,20 @@ Delete | Пометка объектов на удаление или удале
 
 ---
 
+<a name="object-identification"></a>
+
 ## 5. Идентификация объектов
 
 Для справочников, ПВХ и документов каждый элемент `Object` **должен содержать `Ref`** с `Guid`.
 
 - Объект с таким GUID существует → он изменяется.
 - Не существует → Merge и Update в режиме Replace **создают** его именно с этим GUID. Повторная отправка того же сообщения не создаёт дубликатов.
-- Update в режиме Patch → **404** (см. [[разд. 7.2](https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#72-%D1%80%D0%B5%D0%B6%D0%B8%D0%BC-patch)](#72-режим-patch)).
-- Delete → объект пропускается, запрос успешен (см. [[разд. 8](https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#8-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D1%8F-delete)](#8-операция-delete)).
+- Update в режиме Patch → **404** (см. [разд. 7.2](#update-patch)).
+- Delete → объект пропускается, запрос успешен (см. [разд. 8](#delete)).
 
 ---
+
+<a name="merge"></a>
 
 ## 6. Операция Merge
 
@@ -214,6 +184,8 @@ Merge **полностью заменяет** объект данными из �
 
 ---
 
+<a name="update"></a>
+
 ## 7. Операция Update
 
 Реквизиты шапки в Update обрабатываются всегда одинаково: **изменяются только отправленные**, остальные сохраняют текущие значения в базе. Поведение табличных частей определяется режимом `TabularSectionUpdateMode`.
@@ -227,6 +199,8 @@ Merge **полностью заменяет** объект данными из �
 - Неотправленные табличные части не изменяются.
 - `LineNumber` игнорируется, строки перенумеровываются с 1.
 - Если объект не существует, он создаётся.
+
+<a name="update-patch"></a>
 
 ### 7.2. Режим Patch
 
@@ -255,6 +229,8 @@ Merge **полностью заменяет** объект данными из �
 
 ---
 
+<a name="delete"></a>
+
 ## 8. Операция Delete
 
 ### 8.1. Справочники, ПВХ, документы
@@ -273,12 +249,14 @@ Merge **полностью заменяет** объект данными из �
 
 ### 8.2. Регистры сведений
 
-Удаляются записи, соответствующие отбору по измерениям из `Context`. Отбор строится так же, как для Merge/Update (см. [[разд. 10](https://claude.ai/cowork/cse_011xEqmsUmD3oYXByt9So6dk#10-%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D1%8B-%D1%81%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B9-merge--update)](#10-регистры-сведений-merge--update)). `Object` может быть `[]`.
+Удаляются записи, соответствующие отбору по измерениям из `Context`. Отбор строится так же, как для Merge/Update (см. [разд. 10](#information-registers)). `Object` может быть `[]`.
 
 - Если `Context` не содержит ни одного измерения → **422**. Весь регистр случайно очистить невозможно.
 - Для периодических регистров без `Period` в `Context` удаляются записи за все периоды.
 
 ---
+
+<a name="posting"></a>
 
 ## 9. Документы: проведение
 
@@ -293,6 +271,8 @@ Merge **полностью заменяет** объект данными из �
 В операции Update, если `Posted` не передан, сохраняется текущее состояние. Поэтому **обновление проведённого документа всегда его перепроводит**. Чтобы отменить проведение, передайте `"Posted": false`.
 
 ---
+
+<a name="information-registers"></a>
 
 ## 10. Регистры сведений (Merge / Update)
 
@@ -320,6 +300,8 @@ Merge **полностью заменяет** объект данными из �
 
 ---
 
+<a name="response-codes"></a>
+
 ## 11. Результат обработки и коды ответа
 
 | Код | Когда |
@@ -332,6 +314,8 @@ Merge **полностью заменяет** объект данными из �
 **Атомарность.** Проверки 422 и 404 выполняются **до** записи: сообщение либо проходит их целиком, либо отклоняется целиком. Исключение во время записи (например, строка не найдена в третьем объекте) возникает, когда предыдущие объекты пакета уже записаны — модуль не открывает собственную транзакцию. Если атомарность важна, отправляйте один объект в сообщении.
 
 ---
+
+<a name="examples"></a>
 
 ## 12. Примеры
 
@@ -480,6 +464,8 @@ Merge **полностью заменяет** объект данными из �
 
 ---
 
+<a name="recommendations"></a>
+
 ## 13. Рекомендации
 
 1. **Изменение нескольких полей** — Update + Patch: отправляйте только изменяемое и `LineNumber` для строк.
@@ -492,6 +478,8 @@ Merge **полностью заменяет** объект данными из �
 8. **Перед Patch получайте актуальные номера строк**: после Merge или Update + Replace строки перенумеровываются, и старые `LineNumber` могут указывать на другие строки.
 
 ---
+
+<a name="internals"></a>
 
 ## 14. Внутреннее устройство модуля
 
